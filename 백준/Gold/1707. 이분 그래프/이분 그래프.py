@@ -5,6 +5,8 @@
 
 # 그래프가 입력으로 주어질때, 이 그래프가 이분 그래프 인지 아닌지 판별하는 프로그램 작성
 from collections import defaultdict, deque
+import sys
+input = sys.stdin.readline
 k = int(input())
 
 def bfs(start_node, graph, visited,n):
