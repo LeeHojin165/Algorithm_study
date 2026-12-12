@@ -23,6 +23,7 @@ for r in range(n):
     for c in range(m):
         if matrix[r][c] != 0:
             ices.append((r, c))
+
 while True:
 
     adds = []
@@ -44,9 +45,9 @@ while True:
         matrix[row][col] -= cnt
         if matrix[row][col] <= 0:
             matrix[row][col] = 0
-            # 빙산 제거
-            if (row, col) in ices:
-                ices.remove((row, col))
+
+    #빙산 제거
+    ices = [(r,c) for r,c in ices if matrix[r][c]]
 
     # bfs 돌리면서 한덩어리가 아니면 break
     # for row in matrix:
@@ -58,6 +59,7 @@ while True:
         row = ices[0][0]
         col = ices[0][1]
         q = deque([(row, col)])
+        willVisit.remove((row,col))
         while q:
             r, c = q.popleft()
 
@@ -65,7 +67,7 @@ while True:
                 nr = r + dr[dir]
                 nc = c + dc[dir]
 
-                if 0 <= nr < n and 0 <= nc < m and (nr,nc) in willVisit and matrix[nr][nc] != 0:
+                if (nr,nc) in willVisit and matrix[nr][nc] != 0:
                     willVisit.remove((nr,nc))
                     q.append((nr, nc))
 
@@ -77,3 +79,6 @@ while True:
         break
 
 print(year)
+
+# 시간 복잡도 개선 방안
+# 1. 배열에서 remove하지 말고 새로 만들 것. remove는 인덱스 일일히 찾아서 없애야해서 시간 오래걸림
